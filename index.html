@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Угадай число</title>
+     <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2> Угадай число от 1 до 10</h2>
+
+<input type="number" id="userInput" placeholder="Введите число">
+<button onclick="checkNumber()">Проверить</button>
+
+<p id="message"></p>
+
+<script>
+    const secretNumber = Math.floor(Math.random() * 10) + 1;
+    let attempts = 0;
+
+    function checkNumber() {
+        const userNumber = Number(document.getElementById("userInput").value);
+        const message = document.getElementById("message");
+        attempts++;
+
+        if (userNumber > secretNumber) {
+            message.textContent = " Загаданное число меньше";
+        } else if (userNumber < secretNumber) {
+            message.textContent = " Загаданное число больше";
+        } else {
+            message.textContent = " Угадал! Попыток: " + attempts;
+        }
+    }
+</script>
+
+</body>
+</body>
+</html>
